@@ -1,3 +1,2 @@
-#SPDX-License-Identifier: MIT-0
----
-# defaults file for node-exporter
+node_port: 9100
+node_version: latest

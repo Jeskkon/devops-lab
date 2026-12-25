@@ -1,3 +1,1 @@
-#SPDX-License-Identifier: MIT-0
----
-# vars file for node-exporter
+node_exporter_url: "https://github.com/prometheus/node_exporter/releases/download/v{{node_version}}/node_exporter-{{node_version}}.linux-amd64.tar.gz"

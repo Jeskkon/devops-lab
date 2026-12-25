@@ -1,0 +1,10 @@
+- name: get latest release from github
+  ansible.builtin.uri:
+    src: "https://api.github.com/repos/prometheus/node_exporter/releases/latest"
+    register: github_version
+  when: node_exporter_version == "latest"
+
+- name: set the latest version
+  ansible.builtin.set_fact:
+    node_exporter_version: "{{ github_version.json.tag_name | regex_replace('^v', '') }}"
+  when: node_exporter_version == "latest"
